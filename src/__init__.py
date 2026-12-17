@@ -46,4 +46,6 @@ Authors
 ------
 Łukasz Kułacz - initial implementation, testing, documentation
 
+Michał Jasiński - co-author: debugging, profiling, documentation
+
 """
