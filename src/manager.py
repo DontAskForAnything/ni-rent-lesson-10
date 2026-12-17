@@ -143,6 +143,14 @@ class Manager:
         Raises:
         ------
             ValueError: If the month is outside the 1-12 range.
+
+        Example:
+        -------
+            >>> from src.manager import Manager
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.get_apartment_costs('apart-polanka', 2025, 1)
+            910.0
         """
         if month is not None and (month < 1 or month > 12):
             raise ValueError("Month must be between 1 and 12")
@@ -177,6 +185,14 @@ class Manager:
         Raises:
         ------
             ValueError: If the month is outside the 1-12 range.
+
+        Example:
+        -------
+            >>> from src.manager import Manager
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.get_settlement('apart-polanka', 2025, 1).total_due_pln
+            910.0
         """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
@@ -253,6 +269,14 @@ class Manager:
         Raises:
         ------
             ValueError: If the month is outside the 1-12 range.
+
+        Example:
+        -------
+            >>> from src.manager import Manager
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.get_debtors('apart-polanka', 2025, 1)
+            []
         """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
@@ -291,6 +315,14 @@ class Manager:
         Returns:
         -------
             float: Tax on the month's income, rounded to full PLN.
+
+        Example:
+        -------
+            >>> from src.manager import Manager
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.calculate_tax(2025, 1, 0.085)
+            638.0
         """
         total_income = sum(
             transfer.amount_pln
@@ -331,6 +363,14 @@ class Manager:
         Returns:
         -------
             float: The annual balance: transfers minus bills.
+
+        Example:
+        -------
+            >>> from src.manager import Manager
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2025)
+            6490.0
         """
         total_income = sum(
             transfer.amount_pln
@@ -359,6 +399,14 @@ class Manager:
         Raises:
         ------
             ValueError: If the month or the apartment key is invalid.
+
+        Example:
+        -------
+            >>> from src.manager import Manager
+            >>> from src.models import Parameters
+            >>> manager = Manager(Parameters())
+            >>> manager.has_any_bills('apart-polanka', 2025, 1)
+            True
         """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
